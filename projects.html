@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore Innovexa engineering projects including IoT prototypes, robotics, AI software, and Arduino learning packs.">
+<meta property="og:title" content="Projects | Innovexa">
+<meta property="og:description" content="Browse ready-made IoT, robotics, software, and Arduino engineering projects from Innovexa.">
+<meta property="og:type" content="website">
+<title>Projects | Innovexa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="logo">INNO<span>VEXA</span></div>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="how-it-works.html">How it works</a><a href="custom-order.html">Custom order</a></nav>
+</header>
+<main>
+<section id="projects">
+ <div class="wrap">
+  <div class="section-head"><div><h1>Explore our project store</h1><div class="muted">Browse our projects and enquire for price and availability.</div></div></div>
+  <div class="filters"><input id="search" placeholder="Search projects..." aria-label="Search projects"><select id="category" aria-label="Filter category"><option value="all">All categories</option><option value="IoT">IoT</option><option value="Robotics">Robotics</option><option value="Software">Software</option><option value="Learning">Learning</option></select></div>
+  <div class="grid" id="projectGrid">
+   <article class="card" data-category="IoT"><span class="tag">IoT / Arduino</span><h3>SMARTGHAT Vehicle Warning System</h3><p>Blind-curve vehicle detection concept with ultrasonic sensors, warning LEDs and buzzers.</p><div class="price">Hardware + code + report</div><a class="btn" href="custom-order.html?project=SMARTGHAT%20Vehicle%20Warning%20System">Enquire now</a></article>
+   <article class="card" data-category="IoT"><span class="tag">IoT / Sensors</span><h3>Food Freshness Monitoring</h3><p>Temperature, humidity and gas-sensor based food condition monitoring prototype.</p><div class="price">Hardware + code + circuit</div><a class="btn" href="custom-order.html?project=Food%20Freshness%20Monitoring%20System">Enquire now</a></article>
+   <article class="card" data-category="Robotics"><span class="tag">Robotics</span><h3>Obstacle Avoiding Robot</h3><p>A mobile robot prototype that detects obstacles and changes direction.</p><div class="price">Hardware + source code</div><a class="btn" href="custom-order.html?project=Obstacle%20Avoiding%20Robot">Enquire now</a></article>
+   <article class="card" data-category="Software"><span class="tag">Software</span><h3>AI Attendance System</h3><p>Project concept for automated attendance, dashboard and report generation.</p><div class="price">Software + documentation</div><a class="btn" href="custom-order.html?project=AI%20Attendance%20System">Enquire now</a></article>
+   <article class="card" data-category="Learning"><span class="tag">Learning Pack</span><h3>Arduino Circuit &amp; Code Pack</h3><p>Learning-focused circuit examples, sketches and connection explanations.</p><div class="price">Code + diagrams</div><a class="btn" href="custom-order.html?project=Arduino%20Circuit%20%26%20Code%20Pack">Enquire now</a></article>
+  </div>
+ </div>
+</section>
+</main>
+<footer><strong>INNOVEXA</strong> — From Ideas to Innovation.<br>Engineering projects, prototypes and digital solutions.</footer>
+<script>
+const search=document.getElementById('search'), category=document.getElementById('category');
+function filterProjects(){const q=search.value.toLowerCase(), c=category.value;document.querySelectorAll('#projectGrid .card').forEach(card=>{const matchText=card.innerText.toLowerCase().includes(q);const matchCat=c==='all'||card.dataset.category===c;card.style.display=matchText&&matchCat?'':'none';});}
+search.addEventListener('input',filterProjects);category.addEventListener('change',filterProjects);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Request a custom engineering project, hardware prototype, software, circuit diagram, or documentation from Innovexa.">
+<meta property="og:title" content="Custom order | Innovexa">
+<meta property="og:description" content="Tell Innovexa about your project idea, requirements, and deadline to get started.">
+<meta property="og:type" content="website">
+<title>Custom order | Innovexa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="logo">INNO<span>VEXA</span></div>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="how-it-works.html">How it works</a><a href="custom-order.html" aria-current="page">Custom order</a></nav>
+</header>
+<main>
+<section id="custom">
+ <div class="wrap"><h1>Request a custom project</h1><p class="muted">Describe your idea and the deliverables you need.</p>
+  <form class="form-card" id="enquiryForm">
+   <div class="form-grid"><input id="name" placeholder="Your name" aria-label="Your name" required><input id="email" type="email" placeholder="Your email" aria-label="Your email" required><input id="phone" placeholder="Phone / WhatsApp (optional)" aria-label="Phone or WhatsApp"><select id="type" aria-label="Project type"><option>Hardware prototype</option><option>Software / source code</option><option>Circuit diagram</option><option>Report / PPT / documentation</option><option>Complete project package</option></select></div>
+   <p><textarea id="details" placeholder="Describe your project, requirements and deadline..." aria-label="Project details" required></textarea></p>
+   <button class="btn" type="submit">Prepare enquiry email</button>
+   <p class="note">This opens your email app with your enquiry filled in. Press send to reach us.</p>
+  </form>
+ </div>
+</section>
+</main>
+<footer><strong>INNOVEXA</strong> — From Ideas to Innovation.<br>Engineering projects, prototypes and digital solutions.</footer>
+<script>
+const p=new URLSearchParams(location.search).get('project');
+if(p)document.getElementById('details').value='I am interested in: '+p+'
+Please share the price, availability and delivery details.';
+document.getElementById('enquiryForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('name').value,email=document.getElementById('email').value,phone=document.getElementById('phone').value,type=document.getElementById('type').value,details=document.getElementById('details').value;const subject=encodeURIComponent('Innovexa enquiry: '+type);const body=encodeURIComponent('Name: '+name+'
+Email: '+email+'
+Phone: '+phone+'
+Requirement: '+type+'
+
+Details:
+'+details);window.location.href='mailto:shreecharan656@gmail.com?subject='+subject+'&body='+body;});
+</script>
+</body>
+</html>
